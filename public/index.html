@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Pollos Hermanos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="https://upload.wikimedia.org/wikipedia/en/a/ae/Los_Pollos_Hermanos_logo.png"
+        type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- vai permitir colocar icones de redes sociais no site -->
+</head>
+
+       <!--
+                 ,~.
+              ,-'__ `-,
+             {,-'  `. }              ,')
+            ,( o )   `-.__         ,',')~,      MELHOR SITE DE COMIDA DO MUNDO
+           <=.) (         `-.__,==' ' ' '>
+             (   )                      /`
+              `-'\   ,                    )
+                  |  \        `~.        /
+                  \   `._        \      /
+                   \     `._____,'     ,'
+                    `._             _,'
+                        `~._      _,'
+                              `~~'
+        -->
+
+<div id="modal"></div>
+
+<body id="inicio"> <!-- o id e para poder voltar ao topo em um href -->
+    <div class="topo-fixo">
+        <header>
+            <img src="https://upload.wikimedia.org/wikipedia/en/a/ae/Los_Pollos_Hermanos_logo.png" alt="logo header">
+            <div class="desktop">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="desktop/cardapio.html">Cardápio</a></li>
+                    <li><a href="desktop/lojas.html">Encontre uma Loja</a></li>
+                    <li><a href="#sobre">Sobre nós</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </div>
+            <a class="login" id="btnLogin" onclick="modal()">Login</a>
+<a class="register" id="btnRegister" onclick="modalCadastro()">Cadastro</a>
+
+            <div class="user-area" id="userArea" style="display: none;">
+    <span id="userName"></span>
+    <a class="logout" onclick="logout()">Sair</a>
+</div>
+
+        </header>
+        <div class="faixa">
+            <p>O sabor que conquista, a qualidade que permanece</p>
+        </div>
+    </div>
+    <section class="slider" id="slider">
+        <button class="prev">&#10094;</button> <!--é o botão "<"-->
+
+        <div class="slides">
+            <img src="imagens/banner2.jpeg"
+                class="slide active">
+            <img src="imagens/banner3.jpeg"
+                class="slide">
+            <img src="imagens/banner1.jpeg"
+                class="slide">
+        </div>
+
+        <button class="next">&#10095;</button> <!--é o botão ">"-->
+    </section>
+
+    <!-- essa é a parte da aba do desktop "sobre nós" -->
+    <section class="sobre" id="sobre">
+        <h1>Sobre nós</h1>
+        <hr>
+        <br>
+        <h2>Los Pollos Hermanos</h2>
+
+        <div class="bloco">
+            <img class="img-restaurante"
+                src="https://dmrqkbkq8el9i.cloudfront.net/Pictures/480xany/7/1/6/174716_lospolloshermanos_259386_crop.jpg"
+                alt="Restaurante Los Pollos Hermanos">
+
+            <p class="texto">
+                Fundado com o compromisso de oferecer comida rápida de alta qualidade,
+                o Los Pollos Hermanos é conhecido por seu frango crocante, sabor único
+                e atendimento impecável. Cada receita é preparada com dedicação,
+                tradição e excelência.
+            </p>
+        </div>
+
+        <div class="bloco reverso">
+            <img class="img-gus"
+                src="https://preview.redd.it/whats-your-favourite-gus-moment-v0-dnktqni9xk9e1.jpg?width=640&crop=smart&auto=webp&s=7a72b38ab2bbdac8720168caa8ef8bcedfeb37e0"
+                alt="Gus Fring">
+
+            <p class="texto">
+                Sob a liderança de Gustavo Fring, nossa missão vai além de servir refeições rápidas. Buscamos oferecer
+                uma experiência marcada pela excelência, consistência e confiança, garantindo que cada cliente receba
+                sempre o mesmo padrão de qualidade. No Los Pollos Hermanos, cada detalhe é cuidadosamente planejado para
+                que sabor, atendimento e tradição caminhem juntos, reforçando nosso compromisso com a satisfação e a
+                fidelidade de quem nos escolhe.
+            </p>
+        </div>
+        <div class="bloco">
+            <iframe width="560" height="320" class="video"
+                src="https://www.youtube.com/embed/B9RgougnhiE?si=Z1GENTpDWD0_lb38" title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+            <p class="texto">O vídeo a seguir é uma representação
+                demonstrando princípios de atendimento e comunicação no ambiente de um restaurante, demontrados pelo
+                nosso chefe.
+            </p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h1>Contato</h1>
+                <hr>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Formas de Contato</h3>
+                    <p><i class="fas fa-envelope"></i> gerencia.lospollos@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (505) 120-2008</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Albuquerque(Novo Mexico), Estados Unidos</p>
+                </div>
+
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nome</label>
+                            <input type="text" id="name" placeholder="Seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" placeholder="E-mail valido" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" placeholder="Como posso ajudar?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parte do footer -->
+    <section class="footer">
+        <img src="imagens/icon.png" alt="logo do restaurante">
+        <p>O Sabor que conquista, A qualidade que permanece</p>
+        <div class="extras">
+            <ul>
+                <li><a href="#">Diretrize e Privacidade de Dados</a></li>
+                <li><a href="#">Regulamentos da LPH</a></li>
+                <li><a href="#">Política de Publicidade</a></li>
+                <li><a href="#">Informações</a></li>
+                <li><a href="#">Opções de Privacidade</a></li>
+            </ul>
+        </div>
+        <hr>
+        <p>Passa o frango!</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="https://twitter.com" target="_blank" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+
+            <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+        </div>
+        <p>Sujeito à disponibilidade em cada unidade. Imagens meramente ilustrativas.
+            Los Pollos Hermanos® © 2026. Todos os direitos reservados.
+            Qualidade, padronização e compromisso são valores inegociáveis da nossa operação.
+            Colaboradores são orientados a seguir rigorosamente os procedimentos internos, garantindo excelência em cada
+            detalhe.</p>
+        <a href="#inicio">⬆ Voltar ao inicio</a>
+    </section>
+    <script src="script.js"></script>
+</body>
+
+</html>

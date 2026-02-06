@@ -1,0 +1,890 @@
+<!--Colocar resto das localizações nos eua,-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="https://upload.wikimedia.org/wikipedia/en/a/ae/Los_Pollos_Hermanos_logo.png"
+    type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>LPH | Encontre uma Loja</title>
+
+  <style>
+    @font-face {
+      font-family: 'fonte';
+      src: url('../fonts/fonnts.com-Aesthet-Nova-Black.otf') format('opentype');
+    }
+
+    * {
+      font-family: 'fonte';
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding: 160px;
+    }
+
+    hr {
+      border: none;
+      height: 2px;
+      background-color: #bd9a9a;
+      max-width: 1090px;
+      margin: 20px auto;
+    }
+
+    .topo-fixo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+    }
+
+    header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 200px;
+      padding: 40px 30px;
+      background-color: rgb(255, 179, 65);
+      width: 100%;
+      height: 100px;
+    }
+
+    header img {
+      position: absolute;
+      z-index: 100;
+      left: 150px;
+      top: 90%;
+      transform: translateY(-50%);
+      height: 140px;
+    }
+
+    .login {
+      position: absolute;
+      right: 180px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 10px 20px;
+      background-color: #d80000;
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .register {
+      position: absolute;
+      right: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 10px 20px;
+      background-color: #d80000;
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .desktop ul {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      list-style: none;
+    }
+
+    .desktop ul li a {
+      font-family: 'fonte';
+      color: #d80000;
+      font-size: 25px;
+      font-weight: bold;
+      text-decoration: none;
+      text-shadow:
+        -1px -1px 0 #f3f3f3,
+        1px -1px 0 #f3f3f3,
+        -1px 1px 0 #f3f3f3,
+        1px 1px 0 #f3f3f3;
+    }
+
+    .desktop ul li a:hover {
+      color: #ff0000;
+    }
+
+    .faixa {
+      width: 100%;
+      background-color: #0057b8;
+      padding: 20px 15px;
+      text-align: center;
+    }
+
+    .faixa p {
+      font-family: 'fonte';
+      color: #fff;
+      max-width: 1000px;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-family: 'fonte';
+      font-size: 25px;
+      text-align: center;
+      margin-top: 30px;
+      margin-bottom: 30px;
+      color: #d80000;
+      text-decoration: none;
+      text-shadow:
+        -1px -1px 0 #d8d8d8,
+        1px -1px 0 #000000,
+        -1px 1px 0 #02006d,
+        1px 1px 0 #00013f;
+    }
+
+    /* Blocos de lojas e estádios */
+    h1 {
+      font-family: 'fonte', sans-serif;
+      font-size: 28px;
+      color: #d80000;
+      margin: 20px auto 10px auto;
+      text-align: center;
+      max-width: 1090px;
+    }
+
+    h1+p {
+      font-size: 18px;
+      color: #333;
+      margin: 0 auto;
+      text-align: center;
+      max-width: 1090px;
+    }
+
+    p+p {
+      font-size: 16px;
+      color: #555;
+      margin: 0 auto 20px auto;
+      text-align: center;
+      max-width: 1090px;
+      /* alinhado ao hr */
+    }
+
+    hr {
+      border: none;
+      height: 2px;
+      background-color: #bd9a9a;
+      max-width: 1090px;
+      margin: 20px auto;
+    }
+
+    /* Espaçamento extra entre locais */
+    hr+br {
+      display: block;
+      height: 20px;
+    }
+
+    p {
+      text-align: center;
+      font-size: 25px;
+    }
+
+    /* Container do mapa */
+    .map-container {
+      width: 90%;
+      max-width: 900px;
+      height: 400px;
+      margin: 0 auto;
+      margin-bottom: 40px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 3px solid #d80000;
+      box-shadow: 0px 0px 3px rgb(85, 0, 0);
+      position: relative;
+      /* necessário para o hint absoluto */
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Hint visual */
+    #zoom-hint {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 1000;
+    }
+
+    /* parte do footer */
+    .footer {
+      background-color: #b40000;
+      padding: 20px 20px 40px;
+      text-align: center;
+      color: #f5f5f5;
+    }
+
+    /* Logo */
+    .footer img {
+      width: 120px;
+      margin-bottom: 15px;
+    }
+
+    /* Slogan */
+    .footer p:nth-of-type(1) {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .extras ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .extras ul li {
+      margin: 10px 0;
+    }
+
+    .extras ul li a {
+      text-decoration: none;
+      font-size: 18px;
+      color: white;
+    }
+
+    .extras ul li a:hover {
+      color: #ffc917;
+    }
+
+    .footer hr {
+      margin: 30px auto;
+      max-width: 900px;
+      background-color: #dadada;
+    }
+
+    /* Frase "Passa o frango" */
+    .footer p:nth-of-type(2) {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    /* Redes sociais */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .social-links a {
+      font-size: 26px;
+      color: #f5f5f5;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #ffc917;
+    }
+
+    /* Texto legal */
+    .footer p:nth-of-type(3) {
+      font-size: 14px;
+      max-width: 900px;
+      margin: 0 auto 25px;
+      line-height: 1.6;
+    }
+
+    /* o botão de voltar ao inicio */
+    .voltar-topo {
+      text-decoration: none;
+      font-weight: bold;
+      color: #ffc917;
+      font-size: 16px;
+    }
+
+    .voltar-topo:hover {
+      text-decoration: underline;
+    }
+
+    .tabela-horarios {
+      width: 100%;
+      max-width: 400px;
+      margin: 30px auto;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    .tabela-horarios th {
+      background-color: #b40000;
+      color: white;
+      padding: 10px;
+    }
+
+    .tabela-horarios td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    /* Linhas alternadas */
+    .tabela-horarios tbody tr:nth-child(even) {
+      background-color: #f5f5f5;
+    }
+
+    /* ================= TABLET ================= */
+@media (max-width: 1024px) {
+
+  body {
+    padding: 140px 30px 40px;
+  }
+
+  header {
+    gap: 40px;
+  }
+
+  .desktop ul {
+    gap: 30px;
+  }
+
+  .map-container {
+    height: 350px;
+  }
+}
+
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  /* remove espaço gigante */
+  body {
+    padding: 20px 15px;
+  }
+
+  /* header deixa de ser fixo (evita bugs) */
+  .topo-fixo {
+    position: static;
+  }
+
+  /* ===== HEADER VERTICAL ===== */
+  header {
+    flex-direction: column;
+    height: auto;
+    gap: 18px;
+    padding: 25px 15px;
+  }
+
+  /* logo sobe */
+  header img {
+    position: static;
+    height: 90px;
+    transform: none;
+  }
+
+  /* menu coluna */
+  .desktop ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .desktop ul li a {
+    font-size: 20px;
+  }
+
+  /* login / cadastro empilhados (se adicionar depois) */
+  .login,
+  .register {
+    position: static;
+    transform: none;
+    width: 200px;
+    text-align: center;
+  }
+
+  /* ===== MAPA ===== */
+  .map-container {
+    width: 100%;
+    height: 280px;
+  }
+
+  /* ===== TABELA ===== */
+  .tabela-horarios {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .tabela-horarios th,
+  .tabela-horarios td {
+    padding: 6px;
+  }
+
+  /* ===== LOJAS ===== */
+  h1 {
+    font-size: 20px;
+    padding: 0 10px;
+  }
+
+  h1 + p,
+  p + p {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+
+  hr {
+    max-width: 95%;
+  }
+
+  .extras ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer img {
+    width: 90px;
+  }
+
+  .social-links {
+    gap: 15px;
+  }
+}
+
+@media (min-width: 1400px) {
+
+  body {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+
+  .map-container,
+  .tabela-horarios,
+  h1,
+  h1 + p,
+  p + p,
+  hr {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="topo-fixo">
+    <header>
+      <img src="https://upload.wikimedia.org/wikipedia/en/a/ae/Los_Pollos_Hermanos_logo.png" alt="logo header">
+      <div class="desktop">
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="cardapio.html">Cardápio</a></li>
+          <li><a href="lojas.html">Encontre uma Loja</a></li>
+          <li><a href="../index.html#sobre">Sobre nós</a></li>
+          <li><a href="../index.html#contact">Contato</a></li>
+        </ul>
+      </div>
+    </header>
+    <div class="faixa">
+      <p>O sabor que conquista, a qualidade que permanece.</p>
+    </div>
+  </div>
+  <strong>
+    <h2>ENCONTRE A LOJA MAIS PRÓXIMA DE VOCÊ</h2>
+  </strong>
+  <!-- Parte do mapa com as localizações -->
+  <div class="map-container">
+    <div id="map"></div>
+  </div>
+
+  <!-- Google Maps API -->
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDi893VByWzIFqUns22ZJm3A2sQl_D9uBM&callback=initMap">
+    </script>
+  <br>
+
+  <table class="tabela-horarios">
+    <p>Tabela de Horários</p>
+    <thead>
+      <tr>
+        <th>Dia</th>
+        <th>Horário</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Segunda-feira</td>
+        <td>08:00 – 18:00</td>
+      </tr>
+
+      <tr>
+        <td>Terça-feira</td>
+        <td>08:00 – 18:00</td>
+      </tr>
+
+      <tr>
+        <td>Quarta-feira</td>
+        <td>08:00 – 18:00</td>
+      </tr>
+
+      <tr>
+        <td>Quinta-feira</td>
+        <td>08:00 – 18:00</td>
+      </tr>
+
+      <tr>
+        <td>Sexta-feira</td>
+        <td>08:00 – 17:30</td>
+      </tr>
+
+      <tr>
+        <td>Sábado</td>
+        <td>10:00 – 22:00</td>
+      </tr>
+
+      <tr>
+        <td>Domingo</td>
+        <td>Fechado</td>
+      </tr>
+    </tbody>
+  </table>
+  <br>
+  <div class="localizações">
+    <!--lojas-->
+    <h1>Bistrô Central Aurora</h1>
+    <p>R. Trampé, 123</p>
+    <p>Centro, São Paulo - SP</p>
+    <hr>
+    <br>
+
+    <h1>Shop Estação Solar</h1>
+    <p>Av. Cavalhada, 456</p>
+    <p>Jardim Solar, Rio de Janeiro - RJ</p>
+    <hr>
+    <br>
+
+    <h1>Cantina Monte Verde</h1>
+    <p>R. das Flores, 789</p>
+    <p>Centro, Belo Horizonte - MG</p>
+    <hr>
+    <br>
+
+    <h1>Restaurante Vale do Pinheiro</h1>
+    <p>Av. Principal, 101</p>
+    <p>Bigorrilho, Curitiba - PR</p>
+    <hr>
+    <br>
+
+    <h1>Café Planalto Gourmet</h1>
+    <p>R. das Nações, 202</p>
+    <p>Asa Sul, Brasília - DF</p>
+    <hr>
+    <br>
+
+    <h1>Terraço Mar Azul</h1>
+    <p>Av. Beira Mar, 303</p>
+    <p>Ponta Verde, Maceió - AL</p>
+    <hr>
+    <br>
+
+    <h1>Sabores do Recife Antigo</h1>
+    <p>R. do Comércio, 404</p>
+    <p>Recife Antigo, Recife - PE</p>
+    <hr>
+    <br>
+
+    <h1>Brisa do Atlântico Food Hall</h1>
+    <p>Av. Atlântica, 505</p>
+    <p>Ponta Negra, Natal - RN</p>
+    <hr>
+    <br>
+
+    <h1>Route 66 Grill House</h1>
+    <p>123 Route 66</p>
+    <p>Albuquerque, Novo México - NM</p>
+    <hr>
+    <br>
+
+    <h1>Sunset Boulevard Kitchen</h1>
+    <p>456 Sunset Blvd</p>
+    <p>Los Angeles, Califórnia - CA</p>
+    <hr>
+    <br>
+
+    <h1>Ocean Drive Bistro</h1>
+    <p>789 Ocean Drive</p>
+    <p>Miami, Flórida - FL</p>
+    <hr>
+    <br>
+
+    <h1>Camp Nou</h1>
+    <p>C. d'Arístides Maillol, 12</p>
+    <p>Les Corts, Barcelona - Espanha</p>
+    <hr>
+    <br>
+
+    <h1>Santiago Bernabéu</h1>
+    <p>Avenida de Concha Espina, 1</p>
+    <p>Chamartín, Madrid - Espanha</p>
+    <hr>
+    <br>
+
+    <h1>Wembley Stadium</h1>
+    <p>Wembley, London HA9 0WS</p>
+    <p>Wembley, Londres - Inglaterra</p>
+    <hr>
+    <br>
+
+    <h1>Old Trafford</h1>
+    <p>Sir Matt Busby Way</p>
+    <p>Old Trafford, Manchester - Inglaterra</p>
+    <hr>
+    <br>
+
+    <h1>Stade de France</h1>
+    <p>93216 Saint-Denis</p>
+    <p>Saint-Denis, Paris - França</p>
+    <hr>
+    <br>
+
+    <h1>Parc des Princes</h1>
+    <p>24 Rue du Commandant Guilbaud</p>
+    <p>16ᵉ Arrondissement, Paris - França</p>
+    <hr>
+    <br>
+
+    <h1>Allianz Arena</h1>
+    <p>Franz-Beckenbauer-Platz 5</p>
+    <p>Fröttmaning, Munique - Alemanha</p>
+    <hr>
+    <br>
+
+    <h1>Signal Iduna Park</h1>
+    <p>Strobelallee 50</p>
+    <p>Dortmund - Alemanha</p>
+    <hr>
+    <br>
+
+    <h1>San Siro</h1>
+    <p>Via Piccolomini</p>
+    <p>San Siro, Milão - Itália</p>
+    <hr>
+    <br>
+
+    <h1>Stadio Olimpico</h1>
+    <p>Viale dei Gladiatori, 00135</p>
+    <p>Ostiense, Roma - Itália</p>
+    <hr>
+    <br>
+
+    <h1>Estádio da Luz</h1>
+    <p>Av. Eusébio da Silva Ferreira</p>
+    <p>São Domingos de Benfica, Lisboa - Portugal</p>
+    <hr>
+    <br>
+
+    <h1>Estádio do Dragão</h1>
+    <p>Av. da Constituição</p>
+    <p>Campanhã, Porto - Portugal</p>
+    <hr>
+    <br>
+
+    <h1>Johan Cruyff Arena</h1>
+    <p>Arena Boulevard 1</p>
+    <p>Amsterdam-Zuidoost - Holanda</p>
+    <hr>
+    <br>
+
+    <h1>De Kuip</h1>
+    <p>Arena Stadionplein 1</p>
+    <p>Rotterdam - Holanda</p>
+    <hr>
+    <br>
+
+    <h1>King Baudouin Stadium</h1>
+    <p>Boulevard du Souverain 48</p>
+    <p>Laeken, Bruxelas - Bélgica</p>
+    <hr>
+    <br>
+
+    <h1>Jan Breydel Stadium</h1>
+    <p>Jan Breydelstraat 3</p>
+    <p>Bruges - Bélgica</p>
+    <hr>
+    <br>
+
+    <h1>Rede Calábria</h1>
+    <p>Estrada Aracaju, 650</p>
+    <p>Vila Nova, Porto Alegre - RS</p>
+    <hr>
+    <br>
+  </div>
+
+  <!-- Parte do footer -->
+  <section class="footer">
+    <img src="../imagens/icon.png" alt="logo do restaurante">
+    <p>O Sabor que conquista, A qualidade que permanece</p>
+
+    <div class="extras">
+      <ul>
+        <li><a href="#">Diretrize e Privacidade de Dados</a></li>
+        <li><a href="#">Regulamentos da LPH</a></li>
+        <li><a href="#">Política de Publicidade</a></li>
+        <li><a href="#">Informações</a></li>
+        <li><a href="#">Opções de Privacidade</a></li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <p>Passa o frango!</p>
+
+    <div class="social-links">
+      <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://twitter.com" target="_blank" aria-label="Twitter">
+        <i class="fab fa-twitter"></i>
+      </a>
+
+      <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+    </div>
+
+    <p>
+      Sujeito à disponibilidade em cada unidade. Imagens meramente ilustrativas.
+      Los Pollos Hermanos® © 2026. Todos os direitos reservados.
+      Qualidade, padronização e compromisso são valores inegociáveis da nossa operação.
+      Colaboradores são orientados a seguir rigorosamente os procedimentos internos, garantindo excelência em cada
+      detalhe.
+    </p>
+
+    <a href="lojas.html" class="voltar-topo">⬆ Voltar ao início</a>
+  </section>
+
+  <script>
+    function initMap() {
+      // Centro do mapa (Brasil)
+      const centroBrasil = { lat: -15.77972, lng: -47.92972 };
+
+      const map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 4,
+        center: centroBrasil,
+        mapId: "DEMO_MAP_ID",
+        gestureHandling: "cooperative" // só zoom com Ctrl+scroll
+      });
+
+      // Hint visual
+      const zoomHint = document.getElementById("zoom-hint");
+      let hintTimeout;
+      map.addListener("wheel", () => {
+        zoomHint.style.opacity = "1";
+
+        clearTimeout(hintTimeout);
+        hintTimeout = setTimeout(() => {
+          zoomHint.style.opacity = "0";
+        }, 2000);
+      });
+
+      // Pontos fictícios das lojas
+      const lojas = [
+        { nome: "Bistrô Central Aurora", lat: -23.55052, lng: -46.633309 },
+        { nome: "Shop Estação Solar", lat: -22.906847, lng: -43.172897 },
+        { nome: "Cantina Monte Verde", lat: -19.916681, lng: -43.934493 },
+        { nome: "Restaurante Vale do Pinheiro", lat: -25.428954, lng: -49.267137 },
+        { nome: "Café Planalto Gourmet", lat: -15.793889, lng: -47.882778 },
+        { nome: "Terraço Mar Azul", lat: -12.971599, lng: -38.501465 },
+        { nome: "Sabores do Recife Antigo", lat: -8.047562, lng: -34.876964 },
+        { nome: "Brisa do Atlântico Food Hall", lat: -3.731862, lng: -38.526669 },
+        { nome: "Route 66 Grill House", lat: 35.084385, lng: -106.650422 },
+        { nome: "Sunset Boulevard Kitchen", lat: 34.052235, lng: -118.243683 },
+        { nome: "Ocean Drive Bistro", lat: 25.761681, lng: -80.191788 },
+        // essas são localizações de estadios de futebol :D
+        // Espanha
+        { nome: "Camp Nou", lat: 41.380898, lng: 2.122820 },
+        { nome: "Santiago Bernabéu", lat: 40.453053, lng: -3.688344 },
+
+        // Inglaterra
+        { nome: "Wembley Stadium", lat: 51.556021, lng: -0.279519 },
+        { nome: "Old Trafford", lat: 53.463062, lng: -2.291340 },
+
+        // França
+        { nome: "Stade de France", lat: 48.924459, lng: 2.360169 },
+        { nome: "Parc des Princes", lat: 48.841388, lng: 2.253056 },
+
+        // Alemanha
+        { nome: "Allianz Arena", lat: 48.218800, lng: 11.624753 },
+        { nome: "Signal Iduna Park", lat: 51.492569, lng: 7.451857 },
+
+        // Itália
+        { nome: "San Siro", lat: 45.478096, lng: 9.123990 },
+        { nome: "Stadio Olimpico", lat: 41.933889, lng: 12.454444 },
+
+        // Portugal
+        { nome: "Estádio da Luz", lat: 38.752778, lng: -9.184722 },
+        { nome: "Estádio do Dragão", lat: 41.161758, lng: -8.583933 },
+
+        // Holanda
+        { nome: "Johan Cruyff Arena", lat: 52.314247, lng: 4.941146 },
+        { nome: "De Kuip", lat: 51.893889, lng: 4.523056 },
+
+        // Bélgica
+        { nome: "King Baudouin Stadium", lat: 50.894722, lng: 4.334722 },
+        { nome: "Jan Breydel Stadium", lat: 51.193056, lng: 3.180833 },
+
+        { nome: "Rede Calábria", lat: -30.10321, lng: -51.21785 }
+
+
+      ];
+
+      // Criar marcadores
+      lojas.forEach(loja => {
+        const marker = new google.maps.Marker({
+          position: { lat: loja.lat, lng: loja.lng },
+          map: map,
+          title: `Los Pollos Hermanos - ${loja.nome}`,
+          label: {
+            text: "LPH",
+            color: "white",
+            fontWeight: "bold"
+          }
+        });
+
+        const infoWindow = new google.maps.InfoWindow({
+          content: `
+            Los Pollos Hermanos:<br>${loja.nome}
+             
+          `
+        });
+
+        marker.addListener("click", () => {
+          infoWindow.open(map, marker);
+        });
+      });
+    }
+  </script>
+
+</body>
+
+</html>
